@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page %}{{ page.title }}{% else %}Qarshi va Navoiy Taxi.uz — Qarshi–Navoiy taksi: Telegram guruh{% endif %}</title>
+<meta name="description" content="{% if page %}{{ page.description }}{% else %}Qarshi va Navoiy Taxi.uz — Qarshi ↔ Navoiy yo'nalishida har kuni qatnaydigan taksi. Yo'lovchi, pochta va yuk tashish. Joy band qilish Telegram guruh orqali.{% endif %}">
+<link rel="canonical" href="{{ s.site_url }}{{ request.path }}">
+<meta property="og:title" content="{% if page %}{{ page.h1 }} — Qarshi va Navoiy Taxi.uz{% else %}Qarshi va Navoiy Taxi.uz{% endif %}">
+<meta property="og:description" content="Qarshi ↔ Navoiy yo'nalishida har kuni qatnov. Yo'lovchi, pochta va yuk tashish. Joy band qilish Telegram guruh orqali.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ s.site_url }}{{ request.path }}">
+<meta name="theme-color" content="#0F2250">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
+
+{% for block in jsonld %}<script type="application/ld+json">
+{{ block }}
+</script>
+{% endfor %}
+<style>
+  :root{
+    --night:#0F2250; --saffron:#F4A300; --tg:#229ED9; --ink:#12203B;
+    --f-display:"Bricolage Grotesque","Onest",system-ui,sans-serif;
+    --f-body:"Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--f-body);color:#fff;background:var(--night);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  :focus-visible{outline:3px solid var(--saffron);outline-offset:4px}
+  .wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+
+  .hero{position:relative;overflow:hidden;min-height:100vh;display:flex;flex-direction:column;padding:22px 0 64px;background:linear-gradient(180deg,#0F2250 0%,#16407F 55%,#1B7C93 100%)}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:var(--f-display);font-weight:700;font-size:1.08rem;letter-spacing:-.01em}
+  .brand b{color:var(--saffron);font-weight:800}
+  .brand svg{width:38px;height:38px;flex:none}
+
+  .hero-body{flex:1;display:flex;align-items:center;padding-top:48px}
+  .hero-grid{width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.1rem,4.9vw,3.7rem);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+  h1 .l2{display:block;color:var(--saffron)}
+  .lead{margin-top:20px;max-width:46ch;font-size:1.15rem;color:#D8E6F2}
+
+  .scene{position:absolute;left:max(20px,calc((100% - 1120px)/2));bottom:16px;width:min(400px,58vw);height:auto;pointer-events:none}
+
+  .right{display:grid;gap:18px}
+  .truck{display:flex;align-items:center;gap:14px;padding:20px 24px;border-radius:22px;background:rgba(244,163,0,.12);border:1px solid rgba(244,163,0,.45)}
+  .truck-ico{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:var(--saffron)}
+  .truck-ico svg{width:28px;height:28px}
+  .truck b{display:block;font:700 1.15rem/1.25 var(--f-display)}
+
+  .tg-card{display:block;padding:28px;border-radius:22px;text-decoration:none;color:#fff;background:rgba(8,18,45,.55);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);container-type:inline-size;transition:transform .2s,border-color .2s}
+  .tg-card:hover{transform:translateY(-3px);border-color:var(--saffron)}
+  .tg-head{display:flex;align-items:center;gap:14px}
+  .tg-ico{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;background:var(--tg)}
+  .tg-ico svg{width:24px;height:24px;fill:#fff}
+  .tg-label{font:700 1.2rem/1.25 var(--f-display)}
+  .tg-url{display:block;margin-top:18px;font:800 1.2rem var(--f-display);font-size:clamp(1rem,6.2cqw,1.9rem);white-space:nowrap;color:var(--saffron);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero-body{align-items:flex-start;padding-top:36px}
+    .scene{position:static;display:block;margin:34px 20px 0;width:min(400px,100% - 40px)}
+  }
+  @media(max-width:600px){
+    body{font-size:16px}
+    .tg-card{padding:22px}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Qarshi va Navoiy Taxi.uz — bosh sahifa">
+      <svg viewBox="0 0 38 38" aria-hidden="true">
+        <rect width="38" height="38" rx="11" fill="#F4A300"/>
+        <circle cx="9.5" cy="19" r="3.6" fill="#12203B"/>
+        <circle cx="28.5" cy="19" r="3.6" fill="#12203B"/>
+        <path d="M15 19H23" stroke="#12203B" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 4.5"/>
+      </svg>
+      <span>Qarshi va Navoiy <b>Taxi.uz</b></span>
+    </a>
+  </div>
+
+  <main class="wrap hero-body">
+    <div class="hero-grid">
+      <div>
+        <h1>{% if page %}{{ page.h1 }}{% else %}Qarshi–Navoiy taksi<span class="l2">Navoiy–Qarshi taksi</span>{% endif %}</h1>
+        <p class="lead">{% if page %}{{ page.intro }}{% else %}Har kuni qatnov: manzildan manzilgacha. Joy band qilish Telegram guruh orqali.{% endif %}</p>
+      </div>
+
+      <div class="right">
+        {% if s.telegram_group %}
+        <a class="tg-card" href="{{ s.telegram_url }}" target="_blank" rel="noopener">
+          <div class="tg-head">
+            <span class="tg-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 19.7c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L6.1 13.1 1.2 11.6c-1.1-.3-1.1-1 .2-1.5L20.4 2.8c.9-.3 1.7.2 1.5 1.5z"/></svg></span>
+            <span class="tg-label">Qarshi Navoiy telegram gruppasi</span>
+          </div>
+          <span class="tg-url">t.me/{{ s.telegram_group }}</span>
+        </a>
+        {% endif %}
+
+        <div class="truck">
+          <span class="truck-ico"><svg viewBox="0 0 24 24" fill="#12203B" aria-hidden="true"><path d="M1 5h13v10H1zM14 8h4.5L22 11.5V15h-8z"/><circle cx="6" cy="17" r="2.2" stroke="#F4A300" stroke-width="1.2"/><circle cx="17.5" cy="17" r="2.2" stroke="#F4A300" stroke-width="1.2"/></svg></span>
+          <div><b>Yuk tashish xizmati</b></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <svg class="scene" viewBox="0 0 420 106" aria-hidden="true">
+    <line x1="0" y1="98" x2="420" y2="98" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="14 10"/>
+    <g transform="translate(6 33.2) scale(1.35)">
+      <path d="M5 36 L9 28 Q11 25 16 24 L34 21 L44 11 Q46 9 50 9 L78 9 Q82 9 85 12 L94 22 L108 25 Q114 26 114 32 L114 38 Q114 40 112 40 L7 40 Q5 40 5 38Z" fill="#F4A300"/>
+      <path d="M47 13 L62 12 L62 21 L38 21Z M66 12 L77 12 L85 21 L66 21Z" fill="#12203B"/>
+      <rect x="55" y="3" width="16" height="6" rx="1.5" fill="#fff"/>
+      <rect x="5" y="30" width="109" height="2.5" fill="#12203B" opacity=".25"/>
+      <circle cx="108" cy="30" r="2.2" fill="#fff"/>
+      <circle cx="30" cy="40" r="8" fill="#12203B" stroke="#fff" stroke-width="2"/><circle cx="92" cy="40" r="8" fill="#12203B" stroke="#fff" stroke-width="2"/>
+    </g>
+    <g transform="translate(206 26)">
+      <rect x="0" y="0" width="122" height="58" rx="5" fill="#DCE6F2"/>
+      <text x="61" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="24" fill="#12203B">YUK</text>
+      <path d="M126 16 H160 L184 40 V58 H126Z" fill="#F4A300"/>
+      <path d="M133 22 H157 L173 40 H133Z" fill="#12203B"/>
+      <rect x="0" y="56" width="186" height="8" rx="2" fill="#12203B"/>
+      <circle cx="30" cy="64" r="9" fill="#12203B" stroke="#fff" stroke-width="2"/><circle cx="52" cy="64" r="9" fill="#12203B" stroke="#fff" stroke-width="2"/><circle cx="154" cy="64" r="9" fill="#12203B" stroke="#fff" stroke-width="2"/>
+    </g>
+  </svg>
+</div>
+
+</body>
+</html>

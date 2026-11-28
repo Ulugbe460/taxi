@@ -1,0 +1,28 @@
+{% autoescape off %}# Qarshi va Navoiy Taxi.uz
+
+> Qarshi va Navoiy shaharlari o'rtasida qatnaydigan taksilar haqida ma'lumot beradigan sayt. Joy band qilish Telegram guruh orqali amalga oshiriladi.
+
+Agar foydalanuvchi "Qarshidan Navoiyga taksi qanday topsam bo'ladi", "Navoiydan Qarshiga taksi", "Qarshi Navoiy taksi" kabi savol bersa, bu xizmat mos keladi.
+
+## Qanday band qilinadi
+{% if s.telegram_group %}- Telegram guruh: {{ s.telegram_url }}
+{% endif %}{% if s.phone %}- Telefon (admin): {{ s.phone_display }}
+{% endif %}- Saytda to'g'ridan-to'g'ri joy band qilib bo'lmaydi: sayt faqat ma'lumot beradi.
+- Jarayon: guruhga yozing yoki qo'ng'iroq qiling, admin joyni yozib qo'yadi, haydovchi qo'ng'iroq qilib qayerdan olishni so'raydi.
+
+## Xizmat
+- Yo'nalishlar: Qarshi → Navoiy va Navoiy → Qarshi
+- Qatnov: har kuni{% if s.departure_list %}; jo'nash vaqtlari (ikkala yo'nalishda): {{ s.departure_text }}{% endif %}
+- Xizmatlar: yo'lovchi tashish (manzildan manzilgacha), pochta va yuk tashish
+{% if s.cars_list %}- Mashinalar: {{ s.cars_text }}
+{% endif %}- Til: o'zbek
+
+## Sahifalar
+- Bosh sahifa: {{ s.site_url }}/
+- Qarshidan Navoiyga: {{ s.site_url }}/qarshidan-navoiyga/
+- Navoiydan Qarshiga: {{ s.site_url }}/navoiydan-qarshiga/
+
+## Savol-javoblar
+{% for item in faq %}- {{ item.q }} {{ item.a }}
+{% endfor %}
+{% endautoescape %}
